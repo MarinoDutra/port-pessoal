@@ -10,7 +10,7 @@ export const education: EducationItem[] = [
   },
   {
     institution: "Seeds Tecnologia — Empresa Júnior de tecnologia da Universidade Ceuma",
-    course: "Membro",
+    course: "Gestor de Projetos",
     period: "Atuação em projetos e iniciativas da empresa júnior",
     description:
       "Participação em atividades colaborativas, desenvolvimento de soluções e vivência prática em tecnologia e trabalho em equipe.",
