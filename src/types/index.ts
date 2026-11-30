@@ -34,6 +34,10 @@ export interface ContactInfo {
   email: string;
   linkedin: string;
   github: string;
+  whatsapp: string;
+  whatsappLabel: string;
+  instagram: string;
+  instagramLabel: string;
 }
 
 export interface Profile {

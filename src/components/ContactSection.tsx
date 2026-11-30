@@ -2,6 +2,8 @@ import { contact } from "@/data/contact";
 import Reveal from "@/components/Reveal";
 
 const items = [
+  { label: "WhatsApp", value: contact.whatsappLabel, href: contact.whatsapp },
+  { label: "Instagram", value: contact.instagramLabel, href: contact.instagram },
   { label: "E-mail", value: contact.email, href: `mailto:${contact.email}` },
   { label: "LinkedIn", value: "linkedin.com/in/marinodutra", href: contact.linkedin },
   { label: "GitHub", value: "github.com/MarinoDutra", href: contact.github },
@@ -23,7 +25,7 @@ export default function ContactSection() {
               Estou aberto a oportunidades de estágio, projetos e trocas de conhecimento. Fique à vontade para me chamar.
             </p>
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((item) => (
                 <a
                   key={item.label}
