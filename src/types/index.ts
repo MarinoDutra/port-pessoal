@@ -48,5 +48,10 @@ export interface Project {
   name: string;
   description: string;
   technologies: string[];
-  githubUrl: string;
+  /** Destaque curto exibido como selo no card (ex.: "Artigo científico") */
+  badge?: string;
+  /** Link do repositório específico do projeto (opcional) */
+  githubUrl?: string;
+  /** Link do projeto publicado (opcional) */
+  demoUrl?: string;
 }

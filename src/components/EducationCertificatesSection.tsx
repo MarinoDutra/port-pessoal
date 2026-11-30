@@ -20,20 +20,24 @@ export default function EducationCertificatesSection() {
               Trajetória
             </p>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Formação acadêmica e certificados
+              {certificates.length > 0 ? "Formação acadêmica e certificados" : "Formação e experiência"}
             </h2>
             <p className="mt-2 max-w-2xl text-slate-600 dark:text-slate-400">
-              Minha jornada de aprendizado, experiências acadêmicas e certificações. Clique em um certificado para ampliar e acessar a verificação.
+              {certificates.length > 0
+                ? "Minha jornada de aprendizado, experiências acadêmicas e certificações. Clique em um certificado para ampliar e acessar a verificação."
+                : "Minha jornada de aprendizado e experiências acadêmicas."}
             </p>
           </div>
         </Reveal>
 
-        <div className="grid gap-10 lg:grid-cols-2">
+        <div className={`grid gap-10 ${certificates.length > 0 ? "lg:grid-cols-2" : "max-w-3xl"}`}>
           <Reveal>
             <div>
-              <h3 className="mb-6 text-xl font-semibold text-slate-900 dark:text-white">
-                Formação acadêmica
-              </h3>
+              {certificates.length > 0 && (
+                <h3 className="mb-6 text-xl font-semibold text-slate-900 dark:text-white">
+                  Formação acadêmica
+                </h3>
+              )}
               <ol className="relative space-y-6 border-l border-slate-200 pl-6 dark:border-slate-700">
                 {education.map((item, index) => (
                   <li key={`${item.course}-${item.institution}-${index}`} className="relative">
@@ -60,17 +64,13 @@ export default function EducationCertificatesSection() {
             </div>
           </Reveal>
 
+          {certificates.length > 0 && (
           <Reveal delay={100}>
             <div>
               <h3 className="mb-6 text-xl font-semibold text-slate-900 dark:text-white">
                 Certificados
               </h3>
-              {certificates.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-slate-300 p-6 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-400">
-                  Nenhum certificado adicionado ainda. Edite <code className="font-mono">src/data/certificates.ts</code> para incluir seus certificados.
-                </p>
-              ) : (
-                <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                   {certificates.map((certificate) => (
                     <button
                       key={certificate.id}
@@ -104,9 +104,10 @@ export default function EducationCertificatesSection() {
                     </button>
                   ))}
                 </div>
-              )}
+
             </div>
           </Reveal>
+          )}
         </div>
       </div>
 

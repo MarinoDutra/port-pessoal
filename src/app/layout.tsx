@@ -5,10 +5,10 @@ import { profile } from "@/data/profile";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://port-pessoal-eta.vercel.app";
 const title = `${profile.name} | Estudante de Engenharia de Computação e Desenvolvedor Full Stack`;
 const description =
-  "Portfólio de Marino Martins Dutra com projetos, skills, formação acadêmica, certificados, hobbies e contato.";
+  "Portfólio de Marino Martins Dutra, estudante de Engenharia de Computação e desenvolvedor full stack (Java, Spring Boot, React e MySQL).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -24,6 +24,8 @@ export const metadata: Metadata = {
     "Next.js",
     "React",
     "Spring Boot",
+    "Java",
+    "MySQL",
   ],
   openGraph: {
     type: "website",

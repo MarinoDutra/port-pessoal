@@ -8,7 +8,7 @@ Site de portfólio pessoal desenvolvido com **Next.js (App Router)**, **TypeScri
 - Tema claro/escuro com alternância no menu
 - Menu fixo com destaque da seção ativa e versão hambúrguer no celular
 - Animações suaves de entrada ao rolar a página
-- Seções: **Início (Hero)**, **Skills**, **Projetos**, **Formação & Certificados** e **Hobbies**
+- Seções: **Início (Hero)**, **Skills**, **Projetos**, **Formação & Certificados**, **Hobbies** e **Contato**
 - SEO básico (metadata, Open Graph, Twitter card) e favicon
 - Dados centralizados em `/src/data` para edição fácil sem alterar componentes
 
@@ -35,6 +35,7 @@ Site de portfólio pessoal desenvolvido com **Next.js (App Router)**, **TypeScri
     │   └── page.tsx
     ├── components/
     │   ├── CertificateModal.tsx
+│   ├── ContactSection.tsx
     │   ├── EducationCertificatesSection.tsx
     │   ├── Footer.tsx
     │   ├── Hero.tsx
@@ -97,5 +98,6 @@ Edite os arquivos em `src/data/` para atualizar o conteúdo sem alterar componen
 
 ## Observações
 
-- Substitua `public/profile-placeholder.svg` pela sua foto (e atualize `photo` em `src/data/profile.ts` se usar outro nome/arquivo).
-- Atualize os certificados de exemplo em `src/data/certificates.ts` com seus dados reais.
+- A foto de perfil fica em `public/marino.jpeg` (formato quadrado).
+- O bloco de certificados só aparece quando `src/data/certificates.ts` tem itens.
+- Em `src/data/projects.ts`, os campos `githubUrl` e `demoUrl` são opcionais: os botões só aparecem quando preenchidos.
