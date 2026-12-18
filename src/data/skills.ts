@@ -24,6 +24,7 @@ export const skillCategories: SkillCategory[] = [
     skills: [
       { name: "MySQL", level: "Intermediário" },
       { name: "Git/GitHub", level: "Intermediário" },
+      { name: "IA generativa (Claude)", level: "Intermediário" },
     ],
   },
 ];
