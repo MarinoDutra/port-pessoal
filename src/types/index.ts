@@ -30,6 +30,13 @@ export interface Hobby {
   image: string;
 }
 
+export interface BloodDonation {
+  title: string;
+  bloodType: string;
+  description: string;
+  image: string;
+}
+
 export interface ContactInfo {
   email: string;
   linkedin: string;
