@@ -24,7 +24,7 @@ export const projects: Project[] = [
     badge: "Artigo científico",
     description:
       "Plataforma web para gestão de ONGs de proteção animal: cadastro de animais, tutores, voluntários, lares temporários e adoções. Migrei o sistema de PHP para Java com Spring Boot, reestruturando o projeto em camadas, recriando as telas em Thymeleaf e implementando autenticação com Spring Security. O projeto resultou em um artigo científico.",
-    technologies: ["Java", "Spring Boot", "Spring Security", "Thymeleaf", "MySQL", "PHP"],
+    technologies: ["Java", "Spring Boot", "Spring Security", "Thymeleaf", "MySQL", "PHP", "Netlify"],
     demoUrl: "https://canfel.netlify.app/",
   },
   {
