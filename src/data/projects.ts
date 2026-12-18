@@ -39,7 +39,7 @@ export const projects: Project[] = [
     name: "Site da Seeds Tecnologia",
     badge: "No ar",
     description:
-      "Site institucional da Seeds Tecnologia, software house da Universidade Ceuma. Reúne as seções de serviços, sobre, portfólio, diretoria (com perfil de cada membro em tela cheia) e eventos, além de um assistente virtual que responde dúvidas frequentes. A camada de dados já está pronta para a API em Spring Boot, com dados provisórios enquanto o back-end não entra no ar. O repositório tem CI no GitHub Actions, branch principal protegida e entrada de código só por Pull Request.",
+      "Site institucional da Seeds Tecnologia, software house da Universidade Ceuma, com seções de serviços, portfólio, diretoria e eventos, além de um assistente virtual para dúvidas frequentes. Como gestor de projetos, montei o repositório da equipe: CI com GitHub Actions, revisão por Pull Request e branch principal protegida.",
     technologies: ["React", "JavaScript", "Vite", "Tailwind CSS", "React Router", "GitHub Actions", "Vercel"],
     githubUrl: "https://github.com/MarinoDutra/site-seeds",
     demoUrl: "https://seedstecnologia.vercel.app/",
