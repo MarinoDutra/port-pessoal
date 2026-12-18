@@ -49,9 +49,6 @@ export const metadata: Metadata = {
     description,
     images: ["/opengraph-image"],
   },
-  icons: {
-    icon: "/icon",
-  },
 };
 
 export const viewport: Viewport = {
