@@ -12,6 +12,14 @@ export const projects: Project[] = [
     demoUrl: "https://incode-tech-school.com.br/",
   },
   {
+    name: "CampBrawl",
+    badge: "No ar",
+    description:
+      "Plataforma para organizar campeonatos de Brawl Stars entre amigos, feita para usar no celular. O organizador cria o campeonato, recebe as inscrições por link ou código, sorteia os times e os mapas, e o site gera o chaveamento ou os pontos corridos com resultados ao vivo. O chaveamento pode ser baixado como imagem para compartilhar. Tem login com verificação em duas etapas, regras de acesso no banco de dados e registro de auditoria.",
+    technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Vercel"],
+    demoUrl: "https://campbrawl.vercel.app/",
+  },
+  {
     name: "CANFEL",
     badge: "Artigo científico",
     description:
