@@ -48,6 +48,13 @@ const config: Config = {
           "0%, 100%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },
         },
+        heartbeat: {
+          "0%, 100%": { transform: "scale(1)" },
+          "15%": { transform: "scale(1.18)" },
+          "30%": { transform: "scale(1)" },
+          "45%": { transform: "scale(1.12)" },
+          "60%": { transform: "scale(1)" },
+        },
         "pulse-ring": {
           "0%": { transform: "scale(1)", opacity: "0.7" },
           "100%": { transform: "scale(2.4)", opacity: "0" },
@@ -61,6 +68,7 @@ const config: Config = {
         float: "float 6s ease-in-out infinite",
         "spin-slow": "spin 8s linear infinite",
         "gradient-x": "gradient-x 6s ease infinite",
+        heartbeat: "heartbeat 1.8s ease-in-out infinite",
         "pulse-ring": "pulse-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite",
       },
     },

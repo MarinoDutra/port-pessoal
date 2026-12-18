@@ -1,4 +1,4 @@
-import { Hobby } from "@/types";
+import { BloodDonation, Hobby } from "@/types";
 
 export const hobbies: Hobby[] = [
   {
@@ -6,21 +6,21 @@ export const hobbies: Hobby[] = [
     description:
       "Minha trilha sonora oficial para programar, pensar na vida e fingir que estou num videoclipe enquanto resolvo bugs.",
     image:
-      "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80",
+      "/hobbies/musica.jpg",
   },
   {
     name: "Ver o pôr do sol na praia",
     description:
       "Meu jeito favorito de dar pause no mundo: mar, céu colorido e aquela paz que nenhum deploy consegue quebrar.",
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+      "/hobbies/praia.jpg",
   },
   {
     name: "Jogar",
     description:
       "Gosto de bons desafios, partidas animadas e da sensação de que toda fase difícil é só treino para a próxima vitória.",
     image:
-      "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80",
+      "/hobbies/jogar.jpg",
   },
   {
     name: "Dormir",
@@ -30,3 +30,12 @@ export const hobbies: Hobby[] = [
       "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=800&q=80",
   },
 ];
+
+// Destaque de doação de sangue, mostrado logo abaixo dos hobbies.
+export const bloodDonation: BloodDonation = {
+  title: "Doador de sangue",
+  bloodType: "A+",
+  description:
+    "Doar sangue é o jeito mais simples que encontrei de fazer diferença na vida de alguém. Leva cerca de uma hora e sempre saio de lá com a sensação de tempo bem usado.",
+  image: "/hobbies/doacao-sangue.jpg",
+};
