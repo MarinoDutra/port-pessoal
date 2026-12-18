@@ -4,7 +4,7 @@ export const education: EducationItem[] = [
   {
     institution: "Universidade Ceuma",
     course: "Engenharia de Computação",
-    period: "6º período (em andamento)",
+    period: "7º período (em andamento)",
     description:
       "Graduação com foco em fundamentos de computação, engenharia de software e desenvolvimento de soluções tecnológicas.",
   },
