@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
+import Logo from "@/components/Logo";
 
 const navItems = [
   { href: "#inicio", label: "Início" },
@@ -92,15 +92,8 @@ export default function Navbar() {
             onClick={() => handleNavigate("#inicio")}
             className="group flex items-center gap-2 text-sm font-semibold tracking-wide text-slate-900 dark:text-slate-100"
           >
-            {/* Marca: o D deitado é o sol se pondo e o M são as ondas do mar */}
-            <Image
-              src="/marca.svg"
-              alt=""
-              width={34}
-              height={34}
-              priority
-              className="h-[34px] w-[34px] drop-shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"
-            />
+            {/* Marca: M + prompt do terminal (▷) + cursor */}
+            <Logo className="h-[34px] w-[34px] drop-shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
             <span className="transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
               Marino Dutra
             </span>

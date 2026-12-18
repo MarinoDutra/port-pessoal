@@ -1,35 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
-  <title id="t">Marino Dutra</title>
-  <defs>
-    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#312e81"/>
-      <stop offset="0.5" stop-color="#7c3aed"/>
-      <stop offset="0.78" stop-color="#ec4899"/>
-      <stop offset="1" stop-color="#fb923c"/>
-    </linearGradient>
-    <linearGradient id="sol" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fef08a"/>
-      <stop offset="1" stop-color="#fb923c"/>
-    </linearGradient>
-    <radialGradient id="brilho" cx="0.5" cy="0.62" r="0.5">
-      <stop offset="0" stop-color="#fde68a" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#fde68a" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="forma"><rect x="4" y="4" width="112" height="112" rx="32"/></clipPath>
-  </defs>
-  <g clip-path="url(#forma)">
-    <rect width="120" height="120" fill="url(#ceu)"/>
-    <circle cx="60" cy="66" r="48" fill="url(#brilho)"/>
-    <!-- D deitado: o sol se pondo, com a reta do D sendo o horizonte -->
-    <path d="M31 68 A29 29 0 0 1 89 68 Z" fill="url(#sol)"/>
-    <!-- mar -->
-    <rect x="0" y="68" width="120" height="52" fill="#1e1b4b" fill-opacity=".55"/>
-    <!-- M feito de ondas -->
-    <path d="M26 98 C 31 84, 37 78, 43 80 C 49 82, 53 92, 60 92 C 67 92, 71 82, 77 80 C 83 78, 89 84, 94 98"
-          fill="none" stroke="#fff7ed" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- reflexo do sol na água -->
-    <path d="M50 76 H70 M54 83 H66" stroke="#fde68a" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
-    <!-- gaivota -->
-    <path d="M79 30 q4 -4 8 0 q4 -4 8 0" fill="none" stroke="#fff7ed" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img"><title>Marino Dutra</title><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#0891b2"/></linearGradient></defs><rect x="4" y="4" width="112" height="112" rx="30" fill="#0b1120"/><path d="M19 84 V38 L39 63 L59 38 V84" fill="none" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M59 38 L88 61 L59 84" fill="none" stroke="url(#gd)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="91" y="78" width="13" height="7" rx="2" fill="#34d399"/></svg>
