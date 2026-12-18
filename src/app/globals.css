@@ -12,14 +12,19 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
   background-image:
     radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 28%),
     radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 24%);
-  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 .dark body {
@@ -28,10 +33,87 @@ body {
     radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 24%);
 }
 
+/* Fundo fixo só em telas maiores: no celular (principalmente no iPhone)
+   o background-attachment: fixed deixa a rolagem travando. */
+@media (min-width: 768px) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
 ::selection {
   background: rgba(99, 102, 241, 0.25);
 }
 
 section {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 5rem;
+}
+
+/* Esconde a barra de rolagem dos carrosséis no celular */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Card com luz que segue o cursor (inspirado no Card Spotlight do
+   Aceternity UI e no Magic Card do Magic UI). A posição vem das
+   variáveis --spot-x e --spot-y, atualizadas pelo SpotlightCard. */
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(99, 102, 241, 0.16),
+    transparent 45%
+  );
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(129, 140, 248, 0.18),
+    transparent 45%
+  );
+}
+
+@media (hover: hover) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Texto com brilho passando */
+.text-shine {
+  background-image: linear-gradient(
+    110deg,
+    currentColor 35%,
+    rgba(255, 255, 255, 0.95) 50%,
+    currentColor 65%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Quem pediu menos movimento no sistema não vê animações decorativas */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

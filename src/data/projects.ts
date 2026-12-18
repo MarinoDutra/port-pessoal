@@ -24,5 +24,6 @@ export const projects: Project[] = [
     description:
       "Site institucional da Empresa Júnior de tecnologia da Universidade Ceuma, desenvolvido com React e TypeScript.",
     technologies: ["React", "TypeScript"],
+    demoUrl: "https://seedstecnologia.vercel.app/",
   },
 ];

@@ -1,49 +1,90 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "motion/react";
+import { useRef, useState } from "react";
 import { hobbies } from "@/data/hobbies";
 import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
 
 export default function HobbiesSection() {
-  return (
-    <section id="hobbies" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <div className="mb-10">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400">
-              Além do código
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Hobbies
-            </h2>
-            <p className="mt-2 text-slate-600 dark:text-slate-400">
-              Um pouco do que me inspira, recarrega as energias e faz parte de quem eu sou.
-            </p>
-          </div>
-        </Reveal>
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+  // No celular os hobbies viram um carrossel: acompanha qual card está na tela
+  const handleScroll = () => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const card = scroller.firstElementChild as HTMLElement | null;
+    if (!card) return;
+    const step = card.offsetWidth + 16;
+    setCurrent(Math.min(hobbies.length - 1, Math.round(scroller.scrollLeft / step)));
+  };
+
+  const goTo = (index: number) => {
+    const card = scrollerRef.current?.children[index] as HTMLElement | undefined;
+    card?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+  };
+
+  return (
+    <section id="hobbies" className="py-14 sm:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Além do código"
+          title="Hobbies"
+          description="Um pouco do que me inspira, recarrega as energias e faz parte de quem eu sou."
+        />
+
+        <div
+          ref={scrollerRef}
+          onScroll={handleScroll}
+          className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4"
+        >
           {hobbies.map((hobby, index) => (
-            <Reveal key={hobby.name} delay={index * 70} className="h-full">
-              <article className="group h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
-                <div className="relative h-44 w-full overflow-hidden">
+            <Reveal key={hobby.name} delay={index * 90} className="w-[78%] shrink-0 snap-start sm:w-auto">
+              <motion.article
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                className="group h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+              >
+                <div className="relative h-48 w-full overflow-hidden sm:h-44">
                   <Image
                     src={hobby.image}
                     alt={hobby.name}
                     fill
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover transition duration-700 ease-out group-hover:scale-110"
+                    sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 25vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 to-transparent opacity-0 transition group-hover:opacity-100" />
-                </div>
-                <div className="p-5">
-                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent" />
+                  <h3 className="absolute bottom-3 left-4 right-4 text-lg font-semibold text-white drop-shadow transition-transform duration-500 group-hover:-translate-y-1">
                     {hobby.name}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {hobby.description}
-                  </p>
                 </div>
-              </article>
+                <div className="p-4 sm:p-5">
+                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">{hobby.description}</p>
+                </div>
+              </motion.article>
             </Reveal>
+          ))}
+        </div>
+
+        {/* Bolinhas do carrossel, só no celular */}
+        <div className="mt-4 flex items-center justify-center gap-2 sm:hidden">
+          {hobbies.map((hobby, index) => (
+            <button
+              key={hobby.name}
+              type="button"
+              onClick={() => goTo(index)}
+              aria-label={`Ver hobby: ${hobby.name}`}
+              aria-current={current === index ? "true" : undefined}
+              className="flex h-6 items-center justify-center px-1"
+            >
+              <motion.span
+                className="block h-2 rounded-full bg-indigo-600 dark:bg-indigo-400"
+                animate={{ width: current === index ? 22 : 8, opacity: current === index ? 1 : 0.35 }}
+                transition={{ type: "spring", stiffness: 400, damping: 30 }}
+              />
+            </button>
           ))}
         </div>
       </div>
