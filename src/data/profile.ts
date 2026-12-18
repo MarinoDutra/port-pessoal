@@ -6,6 +6,6 @@ export const profile: Profile = {
   intro:
     "Transformando ideias em soluções web úteis, com curiosidade, código e vontade de evoluir todos os dias.",
   about:
-    "Estudante de Engenharia de Computação na Universidade Ceuma e membro da Seeds Tecnologia. Desenvolvo aplicações web com Java/Spring Boot e MySQL no back-end e React/TypeScript no front-end. Gosto de unir o aprendizado acadêmico a projetos práticos, escrever código claro e trabalhar em equipe.",
+    "Estudante de Engenharia de Computação na Universidade Ceuma e membro da Seeds Tecnologia, a software house da universidade. Desenvolvo aplicações web com Java/Spring Boot e MySQL no back-end e React/TypeScript no front-end. Gosto de unir o aprendizado acadêmico a projetos práticos, escrever código claro e trabalhar em equipe.",
   photo: "/marino.jpeg",
 };

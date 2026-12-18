@@ -6,10 +6,14 @@ import EducationCertificatesSection from "@/components/EducationCertificatesSect
 import HobbiesSection from "@/components/HobbiesSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import MotionProvider from "@/components/motion/MotionProvider";
+import ScrollProgress from "@/components/motion/ScrollProgress";
+import BackToTop from "@/components/motion/BackToTop";
 
 export default function Home() {
   return (
-    <>
+    <MotionProvider>
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
@@ -20,6 +24,7 @@ export default function Home() {
         <ContactSection />
       </main>
       <Footer />
-    </>
+      <BackToTop />
+    </MotionProvider>
   );
 }

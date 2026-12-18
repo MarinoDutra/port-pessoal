@@ -4,6 +4,14 @@ import { Project } from "@/types";
 // e demoUrl com o link publicado, se houver. Links vazios não aparecem.
 export const projects: Project[] = [
   {
+    name: "Incode Tech School – Gateway de pagamento",
+    badge: "Pagamentos",
+    description:
+      "Matrícula online com pagamento para o curso de extensão em programação da Incode Tech School, da Oxygeni com a Universidade Ceuma. Fizemos a integração com a API do Mercado Pago para receber por Pix, boleto e cartão de crédito em até 6x, e trabalhei no banco de dados que guarda as matrículas e os pagamentos.",
+    technologies: ["Next.js", "API do Mercado Pago", "Pix", "Boleto", "Cartão de crédito", "Banco de dados"],
+    demoUrl: "https://incode-tech-school.com.br/",
+  },
+  {
     name: "CANFEL",
     badge: "Artigo científico",
     description:
@@ -21,8 +29,12 @@ export const projects: Project[] = [
   },
   {
     name: "Site da Seeds Tecnologia",
+    badge: "No ar",
     description:
-      "Site institucional da Empresa Júnior de tecnologia da Universidade Ceuma, desenvolvido com React e TypeScript.",
-    technologies: ["React", "TypeScript"],
+      "Site institucional da Seeds Tecnologia, software house da Universidade Ceuma. Reúne as seções de serviços, sobre, portfólio, diretoria (com perfil de cada membro em tela cheia) e eventos, além de um assistente virtual que responde dúvidas frequentes. A camada de dados já está pronta para a API em Spring Boot, com dados provisórios enquanto o back-end não entra no ar. O repositório tem CI no GitHub Actions, branch principal protegida e entrada de código só por Pull Request.",
+    technologies: ["React", "JavaScript", "Vite", "Tailwind CSS", "React Router", "GitHub Actions", "Vercel"],
+    githubUrl: "https://github.com/MarinoDutra/site-seeds",
+    demoUrl: "https://seedstecnologia.vercel.app/",
   },
+
 ];
