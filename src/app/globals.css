@@ -90,17 +90,24 @@ section {
 }
 
 /* Texto com brilho passando */
+/* O brilho é um tom mais claro da própria cor, para o texto nunca sumir
+   no fundo claro; no tema escuro ele vira branco. */
 .text-shine {
+  --shine: #818cf8;
   background-image: linear-gradient(
     110deg,
     currentColor 35%,
-    rgba(255, 255, 255, 0.95) 50%,
+    var(--shine) 50%,
     currentColor 65%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.dark .text-shine {
+  --shine: #ffffff;
 }
 
 /* Quem pediu menos movimento no sistema não vê animações decorativas */

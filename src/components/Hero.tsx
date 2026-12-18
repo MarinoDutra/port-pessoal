@@ -23,7 +23,7 @@ const allSkills = skillCategories.flatMap((group) => group.skills.map((skill) =>
 const stats = [
   { value: projects.length, suffix: "", label: "Projetos" },
   { value: allSkills.length, suffix: "+", label: "Tecnologias" },
-  { value: 6, suffix: "º", label: "Período" },
+  { value: 7, suffix: "º", label: "Período" },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
