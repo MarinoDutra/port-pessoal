@@ -93,15 +93,15 @@ export default function HobbiesSection() {
         <Reveal className="mt-10 sm:mt-12">
           <SpotlightCard
             className="rounded-3xl border border-rose-200/70 bg-white shadow-sm dark:border-rose-900/40 dark:bg-slate-900"
-            innerClassName="grid md:grid-cols-[0.85fr_1.15fr]"
+            innerClassName="grid md:grid-cols-[minmax(0,20rem)_1fr] lg:grid-cols-[minmax(0,22rem)_1fr]"
           >
-            <div className="relative h-72 overflow-hidden sm:h-80 md:h-full md:min-h-[22rem]">
+            <div className="relative mx-auto aspect-[3/5] w-full max-w-sm overflow-hidden sm:max-w-md md:max-w-none">
               <Image
                 src={bloodDonation.image}
                 alt="Marino sorrindo durante a doação de sangue na Universidade Ceuma, segurando a bolsa de sangue"
                 fill
-                className="object-cover object-[center_22%] transition duration-700 ease-out hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 45vw"
+                className="object-cover transition duration-700 ease-out hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 352px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent md:bg-gradient-to-r md:from-transparent md:to-white/0" />
             </div>

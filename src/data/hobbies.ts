@@ -36,6 +36,6 @@ export const bloodDonation: BloodDonation = {
   title: "Doador de sangue",
   bloodType: "A+",
   description:
-    "Doar sangue é o jeito mais simples que encontrei de fazer diferença na vida de alguém. Leva cerca de uma hora e sempre saio de lá com a sensação de tempo bem usado.",
-  image: "/hobbies/doacao-sangue-ceuma.jpg",
+    "Doar sangue é o jeito mais simples que encontrei de fazer diferença na vida de alguém. Levo no máximo 15 minutos para doar e sempre saio de lá com a sensação de tempo bem usado.",
+  image: "/hobbies/doacao-sangue-ceuma-2.jpg",
 };
