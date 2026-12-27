@@ -20,25 +20,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   -webkit-tap-highlight-color: transparent;
-  overflow-x: hidden;
-  background-image:
-    radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 28%),
-    radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 24%);
-  background-repeat: no-repeat;
-}
-
-.dark body {
-  background-image:
-    radial-gradient(circle at top left, rgba(99, 102, 241, 0.18), transparent 28%),
-    radial-gradient(circle at top right, rgba(14, 165, 233, 0.14), transparent 24%);
-}
-
-/* Fundo fixo só em telas maiores: no celular (principalmente no iPhone)
-   o background-attachment: fixed deixa a rolagem travando. */
-@media (min-width: 768px) {
-  body {
-    background-attachment: fixed;
-  }
+  overflow-x: clip;
 }
 
 ::selection {
@@ -57,57 +39,15 @@ section {
   display: none;
 }
 
-/* Card com luz que segue o cursor (inspirado no Card Spotlight do
-   Aceternity UI e no Magic Card do Magic UI). A posição vem das
-   variáveis --spot-x e --spot-y, atualizadas pelo SpotlightCard. */
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  background: radial-gradient(
-    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(99, 102, 241, 0.16),
-    transparent 45%
-  );
+/* Grade de pontos da identidade */
+.dot-grid {
+  background-image: radial-gradient(circle, rgb(100 116 139 / 0.35) 1.5px, transparent 2px);
+  background-size: 32px 32px;
 }
 
-.dark .spotlight-card::before {
-  background: radial-gradient(
-    380px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(129, 140, 248, 0.18),
-    transparent 45%
-  );
-}
-
-@media (hover: hover) {
-  .spotlight-card:hover::before {
-    opacity: 1;
-  }
-}
-
-/* Texto com brilho passando */
-/* O brilho é um tom mais claro da própria cor, para o texto nunca sumir
-   no fundo claro; no tema escuro ele vira branco. */
-.text-shine {
-  --shine: #818cf8;
-  background-image: linear-gradient(
-    110deg,
-    currentColor 35%,
-    var(--shine) 50%,
-    currentColor 65%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.dark .text-shine {
-  --shine: #ffffff;
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 3px;
 }
 
 /* Quem pediu menos movimento no sistema não vê animações decorativas */

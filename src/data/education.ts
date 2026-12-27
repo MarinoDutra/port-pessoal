@@ -11,8 +11,8 @@ export const education: EducationItem[] = [
   {
     institution: "Seeds Tecnologia — Software house da Universidade Ceuma",
     course: "Gestor de Projetos",
-    period: "Atuação em projetos e iniciativas da software house",
+    period: "Experiência",
     description:
-      "Participação em atividades colaborativas, desenvolvimento de soluções e vivência prática em tecnologia e trabalho em equipe.",
+      "Organizo as entregas do time, defino prioridades e acompanho os prazos. Também montei o repositório da equipe, com revisão por Pull Request e integração contínua.",
   },
 ];

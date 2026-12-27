@@ -7,8 +7,9 @@ import Logo from "@/components/Logo";
 
 const navItems = [
   { href: "#inicio", label: "Início" },
-  { href: "#skills", label: "Skills" },
   { href: "#projetos", label: "Projetos" },
+  { href: "#mardut", label: "Mardut" },
+  { href: "#skills", label: "Skills" },
   { href: "#formacao", label: "Formação" },
   { href: "#hobbies", label: "Hobbies" },
   { href: "#contato", label: "Contato" },
@@ -73,6 +74,15 @@ export default function Navbar() {
     setOpen(false);
   };
 
+  // Com o menu do celular aberto a rolagem está travada, e o navegador ignora
+  // o salto da âncora. Aqui a página destrava primeiro e só depois rola.
+  const handleMobileNavigate = (event: React.MouseEvent, href: string) => {
+    event.preventDefault();
+    handleNavigate(href);
+    window.history.pushState(null, "", href);
+    window.setTimeout(() => document.getElementById(href.slice(1))?.scrollIntoView(), 50);
+  };
+
   return (
     <>
       <motion.header
@@ -80,26 +90,26 @@ export default function Navbar() {
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className={`fixed inset-x-0 top-0 z-50 border-b pt-[env(safe-area-inset-top)] backdrop-blur-md transition-colors duration-300 ${
           open
-            ? "border-slate-200/70 bg-white/95 shadow-sm dark:border-slate-800/70 dark:bg-slate-950/95"
+            ? "border-slate-200/70 bg-slate-50/95 dark:border-slate-800/70 dark:bg-slate-950/95"
             : scrolled
-            ? "border-slate-200/70 bg-white/85 shadow-sm dark:border-slate-800/70 dark:bg-slate-950/85"
-            : "border-transparent bg-white/40 dark:bg-slate-950/30"
+            ? "border-slate-200/70 bg-slate-50/85 dark:border-slate-800/70 dark:bg-slate-950/85"
+            : "border-transparent bg-slate-50 dark:bg-slate-950"
         }`}
       >
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <a
             href="#inicio"
             onClick={() => handleNavigate("#inicio")}
-            className="group flex items-center gap-2 text-sm font-semibold tracking-wide text-slate-900 dark:text-slate-100"
+            className="group flex items-center gap-2 font-display text-base font-semibold text-slate-900 dark:text-slate-100"
           >
             {/* Marca: M + prompt do terminal (▷) + cursor */}
-            <Logo className="h-[34px] w-[34px] drop-shadow-sm transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
+            <Logo className="h-[34px] w-[34px]" />
             <span className="transition-colors group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
               Marino Dutra
             </span>
           </a>
 
-          <div className="hidden items-center gap-4 md:flex">
+          <div className="hidden items-center gap-4 lg:flex">
             <ul className="flex items-center gap-1 text-sm font-medium">
               {navItems.map((item) => {
                 const isActive = active === item.href;
@@ -132,7 +142,7 @@ export default function Navbar() {
             <ThemeToggle />
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
             <button
               type="button"
@@ -172,7 +182,7 @@ export default function Navbar() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-slate-200 dark:border-slate-800 md:hidden"
+              className="overflow-hidden border-t border-slate-200 dark:border-slate-800 lg:hidden"
             >
               <motion.ul
                 className="flex flex-col gap-1 px-4 py-3 text-base font-medium"
@@ -189,7 +199,7 @@ export default function Navbar() {
                     >
                       <a
                         href={item.href}
-                        onClick={() => handleNavigate(item.href)}
+                        onClick={(event) => handleMobileNavigate(event, item.href)}
                         aria-current={isActive ? "page" : undefined}
                         className={`flex items-center justify-between rounded-xl px-4 py-3.5 transition active:scale-[0.98] ${
                           isActive
@@ -220,7 +230,7 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-[2px] md:hidden"
+            className="fixed inset-0 z-40 bg-slate-950/40 backdrop-blur-[2px] lg:hidden"
           />
         )}
       </AnimatePresence>

@@ -8,6 +8,8 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const block = { position: "absolute" as const, display: "flex" };
+
   return new ImageResponse(
     (
       <div
@@ -15,54 +17,26 @@ export default function OpenGraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px",
-          background: "linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #312e81 100%)",
-          color: "#ffffff",
+          position: "relative",
+          background: "#0b1120",
+          color: "#e2e8f0",
           fontFamily: "sans-serif",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "16px",
-            fontSize: 28,
-            color: "#c7d2fe",
-            fontWeight: 600,
-          }}
-        >
-          <div
-            style={{
-              width: 16,
-              height: 16,
-              borderRadius: 999,
-              background: "#38bdf8",
-            }}
-          />
-          Portfólio pessoal
-        </div>
+        <div style={{ ...block, left: 760, top: -40, width: 230, height: 590, borderRadius: 40, background: "#4f46e5" }} />
+        <div style={{ ...block, left: 1014, top: 60, width: 250, height: 250, borderRadius: 40, background: "#38bdf8" }} />
+        <div style={{ ...block, left: 1014, top: 334, width: 110, height: 56, borderRadius: 16, background: "#f472b6" }} />
+        <div style={{ ...block, left: 1014, top: 522, width: 100, height: 28, borderRadius: 14, background: "#34d399" }} />
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-          <div style={{ fontSize: 72, fontWeight: 700, lineHeight: 1.1 }}>
-            Marino Martins Dutra
+        <div style={{ ...block, left: 72, bottom: 72, width: 660, flexDirection: "column" }}>
+          <div style={{ fontSize: 120, fontWeight: 700, lineHeight: 1, letterSpacing: -4 }}>Marino</div>
+          <div style={{ fontSize: 120, fontWeight: 700, lineHeight: 1, letterSpacing: -4 }}>Dutra</div>
+          <div style={{ marginTop: 32, fontSize: 32, lineHeight: 1.35, color: "#94a3b8" }}>
+            Desenvolvedor full stack e estudante de Engenharia de Computação
           </div>
-          <div style={{ fontSize: 36, color: "#e0e7ff", lineHeight: 1.3 }}>
-            Estudante de Engenharia de Computação | Desenvolvedor Full Stack
-          </div>
-          <div style={{ fontSize: 28, color: "#bae6fd" }}>
-            Projetos, skills, formação e contato
-          </div>
-        </div>
-
-        <div style={{ display: "flex", fontSize: 24, color: "#94a3b8" }}>
-          marinomartinsd@gmail.com
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size }
   );
 }

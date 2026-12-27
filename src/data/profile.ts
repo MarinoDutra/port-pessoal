@@ -2,10 +2,10 @@ import { Profile } from "@/types";
 
 export const profile: Profile = {
   name: "Marino Martins Dutra",
-  headline: "Estudante de Engenharia de Computação | Desenvolvedor Full Stack",
+  headline: "Desenvolvedor full stack e estudante de Engenharia de Computação",
   intro:
-    "Transformando ideias em soluções web úteis, com curiosidade, código e vontade de evoluir todos os dias.",
+    "Transformo ideias em sistemas web que as pessoas usam: loja, matrícula online, campeonato, consultório.",
   about:
-    "Estudante de Engenharia de Computação na Universidade Ceuma e membro da Seeds Tecnologia, a software house da universidade. Desenvolvo aplicações web com Java/Spring Boot e MySQL no back-end e React/TypeScript no front-end. Gosto de unir o aprendizado acadêmico a projetos práticos, escrever código claro e trabalhar em equipe.",
+    "Estudo na Universidade Ceuma e sou gestor de projetos na Seeds Tecnologia, a software house da universidade. Trabalho com Java, Spring Boot e MySQL no back-end e React com TypeScript no front-end.",
   photo: "/marino-perfil.jpg",
 };
