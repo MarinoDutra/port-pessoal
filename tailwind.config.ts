@@ -19,7 +19,6 @@ const config: Config = {
       colors: {
         tinta: "#0b1120",
         mardut: { DEFAULT: "#003d1f", ouro: "#e3b565", papel: "#f3f0e7" },
-        folha: { DEFAULT: "#143d26", clara: "#e3efe2" },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
