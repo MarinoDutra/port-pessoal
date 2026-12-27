@@ -31,7 +31,7 @@ export const featuredProject: FeaturedProject = {
   ctaMessage: "Oi, Marino! Vi a Gestão Nutricional no seu portfólio e quero conhecer.",
 };
 
-// As cores vêm do site ou do código de cada projeto.
+// As cores vêm da marca de cada projeto. Roxo na Seeds e marrom na CANFEL são escolha do Marino.
 // Dica: preencha githubUrl com o link do repositório de cada projeto
 // e demoUrl com o link publicado, se houver. Links vazios não aparecem.
 export const projects: Project[] = [
@@ -58,7 +58,7 @@ export const projects: Project[] = [
   {
     name: "CANFEL",
     icon: "pata",
-    accent: { line: "#8d6e63", text: "#6d4c41", textDark: "#d3b3a8" },
+    accent: { line: "#8b4a1f", text: "#7a3f18", textDark: "#b07f5c" },
     badge: "Artigo científico",
     description:
       "Plataforma web para gestão de ONGs de proteção animal: cadastro de animais, tutores, voluntários, lares temporários e adoções. Migrei o sistema de PHP para Java com Spring Boot, reestruturando o projeto em camadas, recriando as telas em Thymeleaf e implementando autenticação com Spring Security. O projeto resultou em um artigo científico.",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
   {
     name: "Site da Seeds Tecnologia",
     icon: "broto",
-    accent: { line: "#ff5b04", text: "#b84100", textDark: "#ff8a4c" },
+    accent: { line: "#9333ea", text: "#7e22ce", textDark: "#c084fc" },
     badge: "No ar",
     description:
       "Site institucional da Seeds Tecnologia, software house da Universidade Ceuma, com seções de serviços, portfólio, diretoria e eventos, além de um assistente virtual para dúvidas frequentes. Como gestor de projetos, montei o repositório da equipe: CI com GitHub Actions, revisão por Pull Request e branch principal protegida.",
