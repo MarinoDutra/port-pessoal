@@ -31,14 +31,14 @@ export const featuredProject: FeaturedProject = {
   ctaMessage: "Oi, Marino! Vi a Gestão Nutricional no seu portfólio e quero conhecer.",
 };
 
-// As cores vêm do site ou do código de cada projeto. A da Incode é provisória.
+// As cores vêm do site ou do código de cada projeto.
 // Dica: preencha githubUrl com o link do repositório de cada projeto
 // e demoUrl com o link publicado, se houver. Links vazios não aparecem.
 export const projects: Project[] = [
   {
     name: "Incode Tech School – Gateway de pagamento",
     icon: "cartao",
-    accent: { line: "#0ea5e9", text: "#0369a1", textDark: "#7dd3fc" },
+    accent: { line: "#17fc91", text: "#0b7547", textDark: "#17fc91" },
     badge: "Pagamentos",
     description:
       "Matrícula online com pagamento para o curso de extensão em programação da Incode Tech School, da Oxygeni com a Universidade Ceuma. Fizemos a integração com a API do Mercado Pago para receber por Pix, boleto e cartão de crédito em até 6x, e trabalhei no banco de dados que guarda as matrículas e os pagamentos.",
