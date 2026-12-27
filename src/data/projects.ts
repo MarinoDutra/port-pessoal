@@ -2,6 +2,8 @@ import { FeaturedProject, Project } from "@/types";
 
 export const featuredProject: FeaturedProject = {
   name: "Gestão Nutricional",
+  icon: "folha",
+  accent: { line: "#2f8449", text: "#28733f", textDark: "#86d19b" },
   status: "Em fase de testes",
   description:
     "Uma plataforma que criei para nutricionistas acompanharem o paciente entre uma consulta e outra. São dois sistemas ligados pelo mesmo banco: o painel da nutricionista e o aplicativo do paciente, que abre no navegador e pode ser instalado no celular.",
@@ -29,11 +31,14 @@ export const featuredProject: FeaturedProject = {
   ctaMessage: "Oi, Marino! Vi a Gestão Nutricional no seu portfólio e quero conhecer.",
 };
 
+// As cores vêm do site ou do código de cada projeto. A da Incode é provisória.
 // Dica: preencha githubUrl com o link do repositório de cada projeto
 // e demoUrl com o link publicado, se houver. Links vazios não aparecem.
 export const projects: Project[] = [
   {
     name: "Incode Tech School – Gateway de pagamento",
+    icon: "cartao",
+    accent: { line: "#0ea5e9", text: "#0369a1", textDark: "#7dd3fc" },
     badge: "Pagamentos",
     description:
       "Matrícula online com pagamento para o curso de extensão em programação da Incode Tech School, da Oxygeni com a Universidade Ceuma. Fizemos a integração com a API do Mercado Pago para receber por Pix, boleto e cartão de crédito em até 6x, e trabalhei no banco de dados que guarda as matrículas e os pagamentos.",
@@ -42,6 +47,8 @@ export const projects: Project[] = [
   },
   {
     name: "CampBrawl",
+    icon: "trofeu",
+    accent: { line: "#a3e635", text: "#456f0d", textDark: "#a3e635" },
     badge: "No ar",
     description:
       "Plataforma para organizar campeonatos de Brawl Stars entre amigos, feita para usar no celular. O organizador cria o campeonato, recebe as inscrições por link ou código, sorteia os times e os mapas, e o site gera o chaveamento ou os pontos corridos com resultados ao vivo. O chaveamento pode ser baixado como imagem para compartilhar. Tem login com verificação em duas etapas, regras de acesso no banco de dados e registro de auditoria.",
@@ -50,6 +57,8 @@ export const projects: Project[] = [
   },
   {
     name: "CANFEL",
+    icon: "pata",
+    accent: { line: "#8d6e63", text: "#6d4c41", textDark: "#d3b3a8" },
     badge: "Artigo científico",
     description:
       "Plataforma web para gestão de ONGs de proteção animal: cadastro de animais, tutores, voluntários, lares temporários e adoções. Migrei o sistema de PHP para Java com Spring Boot, reestruturando o projeto em camadas, recriando as telas em Thymeleaf e implementando autenticação com Spring Security. O projeto resultou em um artigo científico.",
@@ -58,6 +67,8 @@ export const projects: Project[] = [
   },
   {
     name: "Loja Elegância de Mulher",
+    icon: "cabide",
+    accent: { line: "#c9a15a", text: "#8a6224", textDark: "#d8b46a" },
     badge: "Cliente real",
     description:
       "Loja virtual de moda feminina com vitrine por categorias, escolha de cor e tamanho, carrinho e contato pelo WhatsApp. Inclui um painel administrativo com login, onde a dona da loja cadastra peças, preços, cores e fotos sozinha, com os dados salvos no Supabase.",
@@ -66,6 +77,8 @@ export const projects: Project[] = [
   },
   {
     name: "Site da Seeds Tecnologia",
+    icon: "broto",
+    accent: { line: "#ff5b04", text: "#b84100", textDark: "#ff8a4c" },
     badge: "No ar",
     description:
       "Site institucional da Seeds Tecnologia, software house da Universidade Ceuma, com seções de serviços, portfólio, diretoria e eventos, além de um assistente virtual para dúvidas frequentes. Como gestor de projetos, montei o repositório da equipe: CI com GitHub Actions, revisão por Pull Request e branch principal protegida.",

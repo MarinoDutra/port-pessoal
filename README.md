@@ -38,6 +38,7 @@ Site de portfólio pessoal desenvolvido com **Next.js (App Router)**, **TypeScri
     │   └── page.tsx
     ├── components/
     │   ├── BusinessSection.tsx
+    │   ├── ProjectAccent.tsx
     │   ├── CertificateModal.tsx
 │   ├── ContactSection.tsx
     │   ├── EducationCertificatesSection.tsx

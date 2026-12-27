@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { contact } from "@/data/contact";
 import { featuredProject as featured, projects } from "@/data/projects";
+import { AccentIcon, AccentLabel, accentStyle } from "@/components/ProjectAccent";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 
 const linkClass =
-  "inline-flex min-h-11 items-center font-semibold text-indigo-600 underline decoration-indigo-300 underline-offset-4 transition-colors hover:decoration-current dark:text-indigo-300 dark:decoration-indigo-700";
+  "inline-flex min-h-11 items-center font-semibold accent-link underline underline-offset-4 transition-colors";
 
 export default function ProjectsSection() {
   const ctaUrl = `${contact.whatsapp}?text=${encodeURIComponent(featured.ctaMessage)}`;
@@ -16,11 +17,14 @@ export default function ProjectsSection() {
         <SectionHeading title="Projetos" description="Sistemas que construí, sozinho ou em equipe, e o que fiz em cada um." />
 
         {/* Projeto em destaque */}
-        <article>
+        <article className="accent pt-8 sm:pt-10" style={accentStyle(featured.accent)}>
           <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[1fr_1.1fr]">
             <div>
-              <h3 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-[2.75rem]">{featured.name}</h3>
-              <p className="mt-2 text-[15px] font-medium text-emerald-700 dark:text-emerald-400">{featured.status}</p>
+              <div className="flex items-center gap-3">
+                <AccentIcon name={featured.icon} />
+                <AccentLabel>{featured.status}</AccentLabel>
+              </div>
+              <h3 className="accent-title mt-4 font-display text-3xl font-bold leading-tight tracking-tight sm:text-[2.75rem]">{featured.name}</h3>
             </div>
             <div>
               <p className="text-pretty text-base leading-relaxed text-slate-700 dark:text-slate-300 sm:text-[17px]">{featured.description}</p>
@@ -61,14 +65,17 @@ export default function ProjectsSection() {
         </article>
 
         {/* Demais projetos */}
-        <ul className="mt-14 sm:mt-20">
+        <ul className="mt-14 space-y-6 sm:mt-20 sm:space-y-8">
           {projects.map((project) => (
-            <li key={project.name} className="border-t border-slate-300 py-8 last:border-b dark:border-slate-800 sm:py-10">
+            <li key={project.name} className="accent py-7 sm:py-9" style={accentStyle(project.accent)}>
               <Reveal>
                 <article className="grid gap-x-12 gap-y-4 lg:grid-cols-[1fr_1.6fr]">
                   <div>
-                    <h3 className="text-balance font-display text-xl font-semibold leading-snug sm:text-2xl">{project.name}</h3>
-                    {project.badge && <p className="mt-2 text-[15px] font-medium text-emerald-700 dark:text-emerald-400">{project.badge}</p>}
+                    <div className="flex items-center gap-3">
+                      <AccentIcon name={project.icon} />
+                      {project.badge && <AccentLabel>{project.badge}</AccentLabel>}
+                    </div>
+                    <h3 className="accent-title mt-4 text-balance font-display text-xl font-semibold leading-snug sm:text-2xl">{project.name}</h3>
                   </div>
                   <div>
                     <p className="max-w-[68ch] text-pretty leading-relaxed text-slate-700 dark:text-slate-300">{project.description}</p>

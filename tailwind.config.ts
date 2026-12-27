@@ -18,7 +18,6 @@ const config: Config = {
       // céu (sky-400) e menta (emerald-400) já existem na paleta do Tailwind.
       colors: {
         tinta: "#0b1120",
-        mardut: { DEFAULT: "#003d1f", ouro: "#e3b565", papel: "#f3f0e7" },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

@@ -56,7 +56,21 @@ export interface Profile {
   photo: string;
 }
 
+/** Cor de um projeto, usada só nos detalhes (linha, ícone, etiqueta e links) */
+export interface Accent {
+  /** Cor viva da marca do projeto: linha do topo e fundo suave do ícone */
+  line: string;
+  /** Tom com contraste para texto no tema claro */
+  text: string;
+  /** Tom com contraste para texto no tema escuro */
+  textDark: string;
+}
+
+export type ProjectIconName = "folha" | "cartao" | "trofeu" | "pata" | "cabide" | "broto" | "lampada";
+
 export interface Project {
+  accent: Accent;
+  icon: ProjectIconName;
   name: string;
   description: string;
   technologies: string[];
@@ -70,6 +84,8 @@ export interface Project {
 
 /** Projeto em destaque, com telas, no topo da seção de projetos */
 export interface FeaturedProject {
+  accent: Accent;
+  icon: ProjectIconName;
   name: string;
   status: string;
   description: string;
@@ -92,7 +108,11 @@ export interface BusinessService {
 }
 
 export interface Business {
+  accent: Accent;
+  icon: ProjectIconName;
   name: string;
+  /** Etiqueta curta no topo da seção */
+  status: string;
   title: string;
   description: string;
   instagram: string;
