@@ -11,6 +11,7 @@ export interface SkillCategory {
 export interface EducationItem {
   institution: string;
   course: string;
+  /** Rótulo curto ao lado do item (ex.: período do curso) */
   period: string;
   description?: string;
 }
@@ -65,4 +66,36 @@ export interface Project {
   githubUrl?: string;
   /** Link do projeto publicado (opcional) */
   demoUrl?: string;
+}
+
+/** Projeto em destaque, com telas, no topo da seção de projetos */
+export interface FeaturedProject {
+  name: string;
+  status: string;
+  description: string;
+  highlights: { title: string; description: string }[];
+  technologies: string[];
+  desktopImage: string;
+  desktopAlt: string;
+  mobileImage: string;
+  mobileAlt: string;
+  imageNote: string;
+  ctaLabel: string;
+  ctaMessage: string;
+}
+
+export interface BusinessService {
+  name: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface Business {
+  name: string;
+  title: string;
+  description: string;
+  instagram: string;
+  instagramLabel: string;
+  services: BusinessService[];
 }

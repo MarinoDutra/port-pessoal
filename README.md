@@ -8,7 +8,7 @@ Site de portfólio pessoal desenvolvido com **Next.js (App Router)**, **TypeScri
 - Tema claro/escuro com alternância no menu
 - Menu fixo com destaque da seção ativa e versão hambúrguer no celular
 - Animações suaves de entrada ao rolar a página
-- Seções: **Início (Hero)**, **Skills**, **Projetos**, **Formação & Certificados**, **Hobbies** e **Contato**
+- Seções: **Início (Hero)**, **Projetos** (com a Gestão Nutricional em destaque), **Mardut**, **Skills**, **Formação & Certificados**, **Hobbies** e **Contato**
 - SEO básico (metadata, Open Graph, Twitter card) e favicon
 - Dados centralizados em `/src/data` para edição fácil sem alterar componentes
 
@@ -25,15 +25,19 @@ Site de portfólio pessoal desenvolvido com **Next.js (App Router)**, **TypeScri
 ├── tailwind.config.ts
 ├── tsconfig.json
 ├── public/
-│   └── profile-placeholder.svg
+│   ├── hobbies/
+│   ├── mardut/
+│   ├── projetos/
+│   └── marino-perfil.jpg
 └── src/
     ├── app/
     │   ├── globals.css
-    │   ├── icon.tsx
+    │   ├── icon.svg
     │   ├── layout.tsx
     │   ├── opengraph-image.tsx
     │   └── page.tsx
     ├── components/
+    │   ├── BusinessSection.tsx
     │   ├── CertificateModal.tsx
 │   ├── ContactSection.tsx
     │   ├── EducationCertificatesSection.tsx
@@ -47,6 +51,7 @@ Site de portfólio pessoal desenvolvido com **Next.js (App Router)**, **TypeScri
     │   ├── SkillsSection.tsx
     │   └── ThemeToggle.tsx
     ├── data/
+    │   ├── business.ts
     │   ├── certificates.ts
     │   ├── contact.ts
     │   ├── education.ts

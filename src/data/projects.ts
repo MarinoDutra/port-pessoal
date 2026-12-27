@@ -1,4 +1,33 @@
-import { Project } from "@/types";
+import { FeaturedProject, Project } from "@/types";
+
+export const featuredProject: FeaturedProject = {
+  name: "Gestão Nutricional",
+  status: "Em fase de testes",
+  description:
+    "Uma plataforma que criei para nutricionistas acompanharem o paciente entre uma consulta e outra. São dois sistemas ligados pelo mesmo banco: o painel da nutricionista e o aplicativo do paciente, que abre no navegador e pode ser instalado no celular.",
+  highlights: [
+    {
+      title: "No painel",
+      description: "A nutricionista cadastra pacientes, monta o plano alimentar com substituições e vê o que foi cumprido nos últimos 7 dias.",
+    },
+    {
+      title: "No celular",
+      description: "O paciente recebe o lembrete na hora da refeição, marca o que comeu e registra a água do dia.",
+    },
+    {
+      title: "Por baixo",
+      description: "Regras de acesso no banco separam os dados de cada conta, com testes automáticos e verificação em duas etapas.",
+    },
+  ],
+  technologies: ["React", "TypeScript", "Vite", "Supabase", "PostgreSQL", "PWA", "Playwright"],
+  desktopImage: "/projetos/gestao-nutricional-painel.webp",
+  desktopAlt: "Painel da nutricionista com resumo de pacientes, planos e atividades recentes",
+  mobileImage: "/projetos/gestao-nutricional-aplicativo.webp",
+  mobileAlt: "Aplicativo do paciente com a próxima refeição e as refeições do dia",
+  imageNote: "Telas reais da plataforma, com dados fictícios.",
+  ctaLabel: "É nutricionista? Fale comigo",
+  ctaMessage: "Oi, Marino! Vi a Gestão Nutricional no seu portfólio e quero conhecer.",
+};
 
 // Dica: preencha githubUrl com o link do repositório de cada projeto
 // e demoUrl com o link publicado, se houver. Links vazios não aparecem.
@@ -44,5 +73,4 @@ export const projects: Project[] = [
     githubUrl: "https://github.com/MarinoDutra/site-seeds",
     demoUrl: "https://seedstecnologia.vercel.app/",
   },
-
 ];

@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marinodutra.vercel.app";
 const title = `${profile.name} | Estudante de Engenharia de Computação e Desenvolvedor Full Stack`;
 const description =
-  "Portfólio de Marino Martins Dutra, estudante de Engenharia de Computação e desenvolvedor full stack (Java, Spring Boot, React e MySQL).";
+  "Portfólio de Marino Martins Dutra, estudante de Engenharia de Computação e desenvolvedor full stack (Java, Spring Boot, React e MySQL). Conheça a Gestão Nutricional, a Mardut e outros projetos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -26,6 +28,8 @@ export const metadata: Metadata = {
     "Spring Boot",
     "Java",
     "MySQL",
+    "Gestão Nutricional",
+    "Mardut",
   ],
   openGraph: {
     type: "website",
@@ -82,11 +86,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className="scroll-smooth">
+    <html lang="pt-BR" suppressHydrationWarning className={`${inter.variable} ${sora.variable} ${mono.variable} scroll-smooth`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className={`${inter.className} bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100`}>
+      <body className="bg-slate-50 font-sans text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
         {children}
       </body>
     </html>

@@ -1,11 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { contact } from "@/data/contact";
-import Reveal from "@/components/Reveal";
-import SectionHeading from "@/components/SectionHeading";
-import SpotlightCard from "@/components/motion/SpotlightCard";
 
 const icons: Record<string, React.ReactNode> = {
   WhatsApp: (
@@ -26,11 +22,11 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 const items = [
-  { label: "WhatsApp", value: contact.whatsappLabel, href: contact.whatsapp, color: "group-hover:text-emerald-600 dark:group-hover:text-emerald-400" },
-  { label: "Instagram", value: contact.instagramLabel, href: contact.instagram, color: "group-hover:text-pink-600 dark:group-hover:text-pink-400" },
-  { label: "E-mail", value: contact.email, href: `mailto:${contact.email}`, color: "group-hover:text-indigo-600 dark:group-hover:text-indigo-400" },
-  { label: "LinkedIn", value: "linkedin.com/in/marinodutra", href: contact.linkedin, color: "group-hover:text-sky-600 dark:group-hover:text-sky-400" },
-  { label: "GitHub", value: "github.com/MarinoDutra", href: contact.github, color: "group-hover:text-slate-950 dark:group-hover:text-white" },
+  { label: "WhatsApp", value: contact.whatsappLabel, href: contact.whatsapp },
+  { label: "Instagram", value: contact.instagramLabel, href: contact.instagram },
+  { label: "E-mail", value: contact.email, href: `mailto:${contact.email}` },
+  { label: "LinkedIn", value: "linkedin.com/in/marinodutra", href: contact.linkedin },
+  { label: "GitHub", value: "github.com/MarinoDutra", href: contact.github },
 ];
 
 export default function ContactSection() {
@@ -47,94 +43,55 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contato" className="py-14 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal>
-          <SpotlightCard className="rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900" innerClassName="isolate p-5 sm:p-12">
-            {/* Brilho de fundo do bloco de contato */}
-            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 animate-aurora rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.18),transparent_65%)]" />
-
-            <SectionHeading
-              eyebrow="Contato"
-              title="Vamos conversar?"
-              description="Estou aberto a oportunidades de estágio, projetos e trocas de conhecimento. Fique à vontade para me chamar."
-            />
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <motion.a
-                href={contact.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileTap={{ scale: 0.97 }}
-                className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-700"
-              >
-                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">{icons.WhatsApp}</svg>
-                Chamar no WhatsApp
-              </motion.a>
-              <motion.button
-                type="button"
-                onClick={copyEmail}
-                whileTap={{ scale: 0.97 }}
-                className="inline-flex min-w-[12rem] items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={copied ? "copied" : "copy"}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2 }}
-                    className={copied ? "text-emerald-600 dark:text-emerald-400" : undefined}
-                  >
-                    {copied ? "✓ E-mail copiado!" : "Copiar e-mail"}
-                  </motion.span>
-                </AnimatePresence>
-              </motion.button>
-            </div>
-
-            <motion.ul
-              className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
+    <section id="contato" className="relative overflow-hidden bg-tinta py-16 text-slate-200 sm:py-24">
+      <div className="mx-auto grid max-w-[1200px] gap-x-16 gap-y-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div>
+          <h2 className="font-display text-[2.5rem] font-bold leading-[1.05] tracking-tight sm:text-6xl">Vamos conversar?</h2>
+          <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">
+            Estou aberto a estágio, projetos e trocas de conhecimento. Se você tem uma loja ou um consultório, também quero ouvir.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center rounded-2xl bg-emerald-400 px-6 font-semibold text-tinta transition-colors hover:bg-emerald-300"
             >
-              {items.map((item) => {
-                const external = !item.href.startsWith("mailto:");
-                return (
-                  <motion.li
-                    key={item.label}
-                    variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0 } }}
-                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <a
-                      href={item.href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:-translate-y-1 hover:border-indigo-200 hover:shadow-md active:scale-[0.98] dark:border-slate-800 dark:bg-slate-950 dark:hover:border-indigo-900/60 sm:p-5"
-                    >
-                      <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-slate-600 shadow-sm ring-1 ring-slate-200 transition duration-300 group-hover:scale-110 group-hover:-rotate-6 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700 ${item.color}`}>
-                        <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
-                          {icons[item.label]}
-                        </svg>
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-semibold text-slate-900 dark:text-white">{item.label}</span>
-                        <span className="mt-0.5 block truncate text-sm text-slate-600 transition-colors group-hover:text-indigo-600 dark:text-slate-400 dark:group-hover:text-indigo-400">
-                          {item.value}
-                        </span>
-                      </span>
-                      <span aria-hidden="true" className="ml-auto text-slate-400 transition-transform group-hover:translate-x-1">
-                        →
-                      </span>
-                    </a>
-                  </motion.li>
-                );
-              })}
-            </motion.ul>
-          </SpotlightCard>
-        </Reveal>
+              Chamar no WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex min-h-12 min-w-[11.5rem] items-center justify-center rounded-2xl border border-slate-600 px-6 font-semibold transition-colors hover:border-slate-200"
+            >
+              <span aria-live="polite">{copied ? "E-mail copiado" : "Copiar e-mail"}</span>
+            </button>
+          </div>
+        </div>
+
+        <ul className="border-t border-slate-700">
+          {items.map((item) => {
+            const external = !item.href.startsWith("mailto:");
+            return (
+              <li key={item.label} className="border-b border-slate-700">
+                <a
+                  href={item.href}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                  className="group flex min-h-16 flex-wrap items-center gap-x-4 gap-y-0.5 py-3"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 shrink-0 text-sky-400" aria-hidden="true">
+                    {icons[item.label]}
+                  </svg>
+                  <span className="font-semibold">{item.label}</span>
+                  <span className="ml-auto break-all text-[15px] text-slate-300 underline-offset-4 group-hover:text-white group-hover:underline">
+                    {item.value}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
