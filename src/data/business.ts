@@ -2,6 +2,9 @@ import { Business } from "@/types";
 
 export const business: Business = {
   name: "Mardut",
+  status: "Meu negócio",
+  icon: "lampada",
+  accent: { line: "#003d1f", text: "#003d1f", textDark: "#e3b565" },
   title: "Estou começando a Mardut",
   description:
     "É o meu negócio de lojas virtuais, chatbots e pagamentos integrados para quem vende no varejo e no atacado. Cada serviço resolve um problema comum de quem ainda atende tudo na mão.",

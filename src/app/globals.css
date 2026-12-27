@@ -45,6 +45,38 @@ section {
   background-size: 32px 32px;
 }
 
+/* Cor de cada projeto, só nos detalhes (ver ProjectAccent.tsx) */
+.accent {
+  --accent: var(--accent-light);
+  border-top: 3px solid var(--accent-line);
+}
+.dark .accent {
+  --accent: var(--accent-dark);
+  border-top-color: var(--accent-dark);
+}
+.accent-soft {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent-line) 13%, transparent);
+}
+.dark .accent-soft {
+  background: color-mix(in srgb, var(--accent-dark) 16%, transparent);
+}
+.accent-link {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.accent-title {
+  transition: color 0.2s ease;
+}
+@media (hover: hover) {
+  .accent-link:hover {
+    text-decoration-color: currentColor;
+  }
+  .accent:hover .accent-title {
+    color: var(--accent);
+  }
+}
+
 :focus-visible {
   outline: 2px solid #6366f1;
   outline-offset: 3px;
